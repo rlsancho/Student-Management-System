@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="Controller"
+      spacing="10"
+      prefWidth="700"
+      prefHeight="500">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <!-- Input Fields -->
+    <GridPane hgap="10" vgap="10">
+        <Label text="Name:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtName" promptText="Enter name"
+                   GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Course:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="txtCourse" promptText="Enter course"
+                   GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Year Level:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <ChoiceBox fx:id="cbYear"
+                   GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    </GridPane>
+
+    <!-- Buttons -->
+    <HBox spacing="10">
+        <Button text="Add"    onAction="#addStudent"/>
+        <Button text="Update" onAction="#updateStudent"/>
+        <Button text="Delete" onAction="#deleteStudent"/>
+        <Button text="Clear"  onAction="#clearFields"/>
+    </HBox>
+
+    <!-- TableView -->
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId"     text="ID"         prefWidth="50"/>
+            <TableColumn fx:id="colName"   text="Name"       prefWidth="200"/>
+            <TableColumn fx:id="colCourse" text="Course"     prefWidth="150"/>
+            <TableColumn fx:id="colYear"   text="Year Level" prefWidth="150"/>
+        </columns>
+    </TableView>
+
+</VBox>
